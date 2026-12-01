@@ -645,3 +645,129 @@ img[src^="/illustrations/"] { display: block; background: transparent; border: 0
 @media (prefers-reduced-motion: reduce) {
   .sidebar, .main-area, .hamburger-button, .nav-backdrop { transition-duration: .01ms; animation-duration: .01ms; }
 }
+
+/* Polish 2026-12: SVG icons, readability fixes and a calmer phone layout */
+.glyph { display: block; flex: 0 0 auto; }
+.icon { display: inline-grid; place-items: center; }
+.dashboard-date .glyph { color: var(--accent); }
+.sidebar-profile b { display: grid; place-items: center; }
+.summary-chevron, .stat-chevron { display: grid; place-items: center; margin-left: auto; color: color-mix(in srgb, var(--muted) 65%, white); transition: transform .18s ease, color .18s ease; }
+.dashboard-summary-card:hover .summary-chevron, .stat-card:hover .stat-chevron { color: var(--accent); transform: translateX(2px); }
+.quote-change { display: grid; place-items: center; }
+.random-color-button { display: inline-flex; align-items: center; gap: 5px; }
+.event-kind { flex: 0 0 auto; }
+
+/* Dashboard: the ring is centred in its card, the task bar sits under the numbers, today's count is readable. */
+.dashboard-progress-card { justify-content: flex-start; }
+.dashboard-progress-content { flex: 1; }
+.dashboard-summary-copy .summary-progress-track { position: static; display: block; width: 100%; height: 7px; margin-top: 8px; }
+.week-calendar-day.today:not(.done) > span { color: var(--accent); }
+
+/* Tasks: due date with a calendar icon; overdue dates in red. */
+.task-due .glyph { display: inline-block; margin-right: 5px; vertical-align: -2px; }
+.task-due.overdue { color: #b05f5f; font-weight: 600; }
+
+/* Calendar: «декабрь 2026 г.» is capitalised in code, so «г.» stays lowercase; status labels never break. */
+.calendar-head h2 { text-transform: none; }
+.status-pill { white-space: nowrap; }
+@media (min-width: 1200px) {
+  .calendar-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 22px; }
+  .calendar-layout > .card { margin: 0; }
+  .calendar-layout .calendar-card { max-width: none; }
+}
+
+/* Analytics: round dots drawn over the stretched SVG, so they stay circles on narrow screens. */
+.chart-plot { position: relative; }
+.chart-plot svg { display: block; }
+.chart-line { stroke-width: 3; }
+.chart-dot { position: absolute; width: 12px; height: 12px; border: 3px solid var(--accent); border-radius: 50%; background: var(--card); box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 25%, transparent); transform: translate(-50%, -50%); }
+
+/* Profile card matches the width of the cards below it. */
+.profile-card { max-width: 680px; }
+
+/* Colour picker: the generic input style painted over the rainbow of the hue slider. */
+.modal .hue-slider { min-height: 0; height: 14px; padding: 0; border: 0; border-radius: 20px; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); box-shadow: none; }
+
+/* Shown when the first load fails, instead of an empty page. */
+.load-error { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 24px; }
+.load-error strong { color: var(--ink); font-size: 15px; }
+.load-error p { margin-top: 4px; font-size: 13px; }
+
+/* No sideways scrolling on phones: decorations may not stick out of the page. */
+.main-area { overflow-x: clip; }
+@supports not (overflow: clip) { .main-area { overflow-x: hidden; } }
+.modal-backdrop { overscroll-behavior: contain; }
+
+@media (max-width: 760px) {
+  /* iPhone zooms into any field whose text is smaller than 16px. */
+  input:not([type='checkbox']):not([type='range']), select, textarea { font-size: 16px !important; }
+  .content-wrap { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .dashboard-hero .dashboard-hero-art { right: 0; }
+  /* Tap targets of about 40px. */
+  .check-button { width: 40px; height: 40px; flex-basis: 40px; border-radius: 12px; }
+  .check-button.task-check { width: 38px; height: 38px; flex-basis: 38px; }
+  .count-progress button { width: 36px; height: 36px; border-radius: 11px; }
+  .row-actions { gap: 6px; }
+  .row-actions button { padding: 7px 11px; border-radius: 9px; background: var(--surface-tint); font-size: 12px; font-weight: 700; }
+  .icon-button { width: 38px; height: 38px; }
+  .modal-backdrop { padding: 12px; }
+  .modal { padding: 20px 18px; border-radius: 22px; }
+  .load-error { padding: 17px; }
+}
+
+/* Dialogs cover the top bar and the side menu; a message (for example a save error) stays above an open dialog. */
+.modal-backdrop { z-index: 60; }
+.toast { z-index: 70; }
+
+/* Lists: one wide row (a count habit with +/− buttons) may not stretch the whole list past the card. */
+.rows { grid-template-columns: minmax(0, 1fr); }
+.calendar-event > span:nth-child(2) { min-width: 0; }
+
+/* Habit history: a day of a count habit that is not finished yet gets an empty dashed box instead of a tick. */
+:root .history-row .history-check.partial { border: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent); background: transparent; }
+
+/* Reminders: habit/task icon inside the description line. */
+.reminder-row small .glyph { display: inline-block; margin-right: 3px; vertical-align: -2px; }
+
+/* Profile: the account hint matches the size of the other hints. */
+.settings-form > p.muted { font-size: 13px; line-height: 1.5; }
+
+/* Analytics: the habits list spans both rows, so the tasks card does not stretch into an empty block. */
+/* Cards inside the grid lose their own bottom margin, so the gaps match the 22px rhythm of the page. */
+.analytics-grid { row-gap: 22px; margin-bottom: 22px; }
+.analytics-grid > .card { margin: 0; }
+@media (min-width: 1001px) {
+  .analytics-grid > .analytics-card:nth-child(2) { grid-row: span 2; }
+}
+
+/* Tablets and narrow windows (761–1000px): one column of cards, so numbers and labels are not squeezed. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .dashboard-overview { grid-template-columns: 1fr; }
+  .dashboard-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .optional-summary-card { grid-column: 1 / -1; }
+  .dashboard-progress-card { min-height: 0; }
+  .analytics-grid { grid-template-columns: 1fr; }
+  .dashboard-detail-grid { grid-template-columns: 1fr; }
+}
+
+/* Progress card: the ring shrinks with the card, and on a very narrow card the text moves under the ring
+   (between ~760 and ~1300px the text and the «Посмотреть» button used to stick out of the card). */
+@media (min-width: 761px) {
+  .dashboard-progress-card { container-type: inline-size; }
+  .dashboard-progress-content .progress-ring { --ring: clamp(104px, calc(100cqi - 165px), 170px); width: var(--ring); height: var(--ring); flex-basis: var(--ring); }
+  .dashboard-progress-content .progress-ring strong { font-size: clamp(26px, calc(var(--ring) / 4), 43px); }
+}
+@container (max-width: 268px) {
+  .dashboard-progress-content { flex-direction: column; justify-content: center; text-align: center; }
+  .dashboard-progress-content .progress-ring { --ring: min(150px, 70cqi); }
+  .dashboard-progress-copy { justify-items: center; }
+}
+
+@media (max-width: 760px) {
+  /* Status labels wrap like text instead of pushing a calendar row wider than the screen. */
+  .status-pill { display: inline; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.8; }
+  /* Reminder details get two lines: repeat, linked habit and the next date stay readable. */
+  .reminder-row .row-main small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; }
+  /* Titles get up to two lines on a phone instead of being cut after a few words. */
+  .row-main strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
+}
